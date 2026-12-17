@@ -98,10 +98,10 @@ class CodersIndonesia_Nodemcu
 
     private function open_connection()
     {
-        $servername = "srv146.niagahoster.com";
-        $username = "u1595604_laravel";
-        $password = "C0delyoko.";
-        $dbname = "u1595604_laravel";
+        $servername = getenv("DB_HOST") ?: "127.0.0.1";
+        $username = getenv("DB_USERNAME") ?: "root";
+        $password = getenv("DB_PASSWORD") ?: "";
+        $dbname = getenv("DB_DATABASE") ?: "termosys_wire";
         $conn = new mysqli($servername, $username, $password, $dbname) or die("Failed connect: %s\n" . $conn->error);
         return $conn;
     }
